@@ -1,0 +1,6 @@
+{
+  "name": "Syrian Telecom Portal",
+  "description": "A professional portal for managing internet bundles, tracking usage, and viewing invoices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
