@@ -6,7 +6,7 @@
 import axios from 'axios';
 import { LoginResponse } from '../types/auth';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://st-forward.reslan-swed.workers.dev';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://syriantelecom.com.sy';
 const IS_DEV_MODE = import.meta.env.VITE_DEV_MODE === 'true';
 
 export const authService = {
