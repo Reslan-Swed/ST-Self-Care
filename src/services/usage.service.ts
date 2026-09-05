@@ -6,7 +6,7 @@
 import axios from 'axios';
 import { ProductResponse, PlanData } from '../types/usage';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://st-forward.reslan-swed.workers.dev';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://syriantelecom.com.sy';
 const IS_DEV_MODE = import.meta.env.VITE_DEV_MODE === 'true';
 
 export const parseSTDate = (dateStr: string): Date => {
@@ -33,16 +33,25 @@ export const usageService = {
     let processedUsername = username.trim();
     if (processedUsername.includes('@')) {
       processedUsername = processedUsername.split('@')[0] + '@';
+    } else {
+      processedUsername = processedUsername + '@';
     }
+
+    const rawParams = `F_ID=3&userName=${processedUsername}&userPswd=${password}&LangCo=1`;
 
     try {
       const targetUrl = `${API_BASE_URL}/Sync/selfPortal.php`;
-      const response = await axios.post(targetUrl, null, {
+      const response = await axios.post(targetUrl, rawParams, {
         params: {
           F_ID: '3',
           userName: processedUsername,
           userPswd: password,
           LangCo: '1'
+        },
+        paramsSerializer: (params) => {
+          return Object.entries(params)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value)).replace(/%40/g, '@')}`)
+            .join('&');
         },
         headers: {
           'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.100 Safari/537.36',

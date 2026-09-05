@@ -35,22 +35,22 @@ export const authService = {
       processedUsername = processedUsername + '@';
     }
 
-    const params = new URLSearchParams();
-    params.append('F_ID', '1');
-    params.append('userName', processedUsername);
-    params.append('userPswd', password);
-    params.append('LangCo', '1');
-    params.append('isWeb', '1');
+    const rawParams = `F_ID=1&userName=${processedUsername}&userPswd=${password}&LangCo=1&isWeb=1`;
 
     try {
       const targetUrl = `${API_BASE_URL}/Sync/selfPortal.php`;
-      const response = await axios.post(targetUrl, params, {
+      const response = await axios.post(targetUrl, rawParams, {
         params: {
           F_ID: '1',
           userName: processedUsername,
           userPswd: password,
           LangCo: '1',
           isWeb: '1'
+        },
+        paramsSerializer: (params) => {
+          return Object.entries(params)
+            .map(([key, value]) => `${key}=${encodeURIComponent(String(value)).replace(/%40/g, '@')}`)
+            .join('&');
         },
         headers: {
           'Accept': 'application/json, text/javascript, */*; q=0.01',
